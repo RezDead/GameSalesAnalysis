@@ -66,3 +66,37 @@ export const GET_GAMES = `
     ORDER BY metacritic_score DESC NULLS LAST, rawg_rating DESC NULLS LAST
     LIMIT $1 OFFSET $2
 `;
+
+const topFromGame = (column) => `
+    SELECT
+        game.name,
+        game.esrb_rating,
+        game.${column}
+    FROM game
+    WHERE game.esrb_rating = $1
+        AND game.${column} IS NOT NULL
+    ORDER BY game.${column} DESC
+    LIMIT 10;
+`;
+
+const topFromSteam = (column) => `
+    SELECT
+        game.name,
+        game.esrb_rating,
+        steamlisting.${column}
+    FROM game
+    JOIN steamlisting
+        ON game.game_id = steamlisting.game_id
+    WHERE game.esrb_rating = $1
+        AND steamlisting.${column} IS NOT NULL
+    ORDER BY steamlisting.${column} DESC
+    LIMIT 10;
+`;
+
+export const TOP_10_QUERIES = {
+    rawg_rating:      topFromGame('rawg_rating'),
+    metacritic_score: topFromGame('metacritic_score'),
+    playtime:         topFromGame('playtime'),
+    price:            topFromSteam('price'),
+    positive_reviews: topFromSteam('positive_reviews'),
+};
