@@ -100,3 +100,64 @@ export const TOP_10_QUERIES = {
     price:            topFromSteam('price'),
     positive_reviews: topFromSteam('positive_reviews'),
 };
+
+const salesOverTime = (column) => `
+    SELECT
+        EXTRACT(YEAR FROM g.release_date) AS release_year,
+        AVG(s.${column}) AS value
+    FROM game g
+    JOIN sales s
+        ON g.game_id = s.game_id
+    WHERE g.release_date IS NOT NULL
+        AND s.${column} IS NOT NULL
+    GROUP BY EXTRACT(YEAR FROM g.release_date)
+    ORDER BY release_year;
+`;
+
+const gameOverTime = (column) => `
+    SELECT 
+        EXTRACT(YEAR FROM g.release_date) AS release_year,
+        AVG(g.${column}) AS value
+    FROM game g
+    WHERE g.release_date IS NOT NULL
+        AND g.${column} IS NOT NULL
+    GROUP BY EXTRACT(YEAR FROM g.release_date)
+    ORDER BY release_year;
+    `;
+
+const steamOverTime = (column) => `
+    SELECT
+        EXTRACT(YEAR FROM g.release_date) AS release_year,
+        AVG(sl.${column}) AS value
+    FROM game g
+    JOIN steamlisting sl
+        ON g.game_id = sl.game_id
+    WHERE g.release_date IS NOT NULL
+        AND sl.${column} IS NOT NULL
+    GROUP BY EXTRACT(YEAR FROM g.release_date)
+    ORDER BY release_year;
+`;
+
+const GAMES_PER_YEAR = `
+    SELECT
+        EXTRACT(YEAR FROM g.release_date) AS release_year,
+        COUNT(*) AS value
+    FROM game g
+    WHERE g.release_date IS NOT NULL
+    GROUP BY EXTRACT(YEAR FROM g.release_date)
+    ORDER BY release_year;
+`;
+
+export const TIME_QUERIES = {
+    global_sales:     salesOverTime('global_sales'),
+    na_sales:         salesOverTime('na_sales'),
+    eu_sales:         salesOverTime('eu_sales'),
+    jp_sales:         salesOverTime('jp_sales'),
+    other_sales:      salesOverTime('other_sales'),
+    rawg_rating:      gameOverTime('rawg_rating'),
+    metacritic_score: gameOverTime('metacritic_score'),
+    playtime:         gameOverTime('playtime'),
+    price:            steamOverTime('price'),
+    positive_reviews: steamOverTime('positive_reviews'),
+    game_count:       GAMES_PER_YEAR,
+};

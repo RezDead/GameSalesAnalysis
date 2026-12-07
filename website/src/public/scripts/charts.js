@@ -45,3 +45,43 @@ async function showTop10() {
 }
 
 document.getElementById('top10-button').onclick = showTop10;
+
+let timeChart = null;
+
+async function showAttributeOverTime() {
+  const attrSelect = document.getElementById('time-attr');
+  const attr = attrSelect.value;
+  const attrLabel = attrSelect.options[attrSelect.selectedIndex].text;
+  const message = document.getElementById('time-message');
+  message.textContent = '';
+
+  try {
+    const response = await fetch(`/api/charts/attribute-over-time?attr=${attr}`);
+    if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
+    const rows = await response.json();
+
+    if (timeChart) timeChart.destroy();
+
+    timeChart = new Chart(document.getElementById('time-chart'), {
+      type: 'line',
+      data: {
+        labels: rows.map((row) => row.release_year),
+        datasets: [{
+          label: attrLabel,
+          data: rows.map((row) => Number(row.value)),
+        }],
+      },
+      options: {
+        plugins: {
+          title: { display: true, text: `${attrLabel} by release year` },
+          legend: { display: false },
+        },
+      },
+    });
+  } catch (err) {
+    console.error('Error loading Attribute Over Time chart:', err);
+    message.textContent = 'Failed to load the Attribute Over Time chart.';
+  }
+}
+
+document.getElementById('time-button').onclick = showAttributeOverTime;

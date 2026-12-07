@@ -2,7 +2,7 @@ import express from 'express'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import pool, { query } from './public/scripts/db.js'
-import { GET_GAME_INFO, GET_GAMES, TOP_10_QUERIES } from './queries.js'
+import { GET_GAME_INFO, GET_GAMES, TOP_10_QUERIES, TIME_QUERIES } from './queries.js'
 
 const app = express();
 const __filename = fileURLToPath(import.meta.url);
@@ -87,5 +87,21 @@ app.get('/api/charts/top10', async (req, res) => {
   } catch (err) {
     console.error('Top 10 query error:', err);
     res.status(500).json({ error: 'Failed to fetch top 10 games' });
+  }
+});
+
+app.get('/api/charts/attribute-over-time', async (req, res) => {
+ const { attr } = req.query;
+
+  if (!Object.hasOwn(TIME_QUERIES, attr)) {
+    return res.status(400).json({ error: 'Unknown attribute' });
+  }
+
+  try {
+    const result = await query(TIME_QUERIES[attr]);
+    res.json(result.rows);
+  } catch (err) {
+    console.error('Attribute over time query error:', err);
+    res.status(500).json({ error: 'Failed to fetch attribute over time' });
   }
 });

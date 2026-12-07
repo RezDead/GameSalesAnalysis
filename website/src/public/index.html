@@ -12,42 +12,10 @@
         Our platform provides comprehensive data analysis on game sales, 
         helping you make informed decisions.
     </p>
+    <p><a href="charts.html">View market charts &rarr;</a></p>
 
         <div id="games_list"></div>
     <div id="pagination-controls"></div>
-
-    <!-- Top 10 chart -->
-    <section id="top10-section">
-        <h2>Top 10 Games</h2>
-
-        <label for="top10-esrb">ESRB rating:</label>
-        <select id="top10-esrb">
-            <option value="Mature">Mature</option>
-            <option value="Teen">Teen</option>
-            <option value="Everyone 10+">Everyone 10+</option>
-            <option value="Everyone">Everyone</option>
-            <option value="Adults Only">Adults Only</option>
-        </select>
-
-        <label for="top10-rank">Rank by:</label>
-        <select id="top10-rank">
-            <option value="rawg_rating">RAWG rating</option>
-            <option value="metacritic_score">Metacritic score</option>
-            <option value="playtime">Playtime</option>
-            <option value="price">Steam price</option>
-            <option value="positive_reviews">Positive reviews</option>
-        </select>
-
-        <button id="top10-button">Show Top 10</button>
-        <p id="top10-message"></p>
-
-        <div style="max-width: 800px;">
-            <canvas id="top10-chart"></canvas>
-        </div>
-    </section>
-
     <script src="scripts/fetch.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
-    <script src="scripts/charts.js" defer></script>
 </body>
 </html>
