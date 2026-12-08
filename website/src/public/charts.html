@@ -1,0 +1,73 @@
+<!-- public/charts.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charts | Game Sales Analysis</title>
+</head>
+<body>
+    <h1>Market Charts</h1>
+    <p><a href="index.html">&larr; Back to Game List</a></p>
+
+    <!-- Top 10 chart -->
+    <section id="top10-section">
+        <h2>Top 10 Games</h2>
+
+        <label for="top10-esrb">ESRB rating:</label>
+        <select id="top10-esrb">
+            <option value="Mature">Mature</option>
+            <option value="Teen">Teen</option>
+            <option value="Everyone 10+">Everyone 10+</option>
+            <option value="Everyone">Everyone</option>
+            <option value="Adults Only">Adults Only</option>
+        </select>
+
+        <label for="top10-rank">Rank by:</label>
+        <select id="top10-rank">
+            <option value="rawg_rating">RAWG rating</option>
+            <option value="metacritic_score">Metacritic score</option>
+            <option value="playtime">Playtime</option>
+            <option value="price">Steam price</option>
+            <option value="positive_reviews">Positive reviews</option>
+        </select>
+
+        <button id="top10-button">Show Top 10</button>
+        <p id="top10-message"></p>
+
+        <div style="max-width: 800px;">
+            <canvas id="top10-chart"></canvas>
+        </div>
+    </section>
+    
+    <!-- Attribute Over Time chart -->
+    <section id="time-section">
+        <h2>Attribute Over Time</h2>
+
+        <label for="time-attr">Select an attribute:</label>
+        <select id="time-attr">
+            <option value="global_sales">Average global sales</option>
+            <option value="na_sales">Average NA sales</option>
+            <option value="eu_sales">Average EU sales</option>
+            <option value="jp_sales">Average JP sales</option>
+            <option value="other_sales">Average other sales</option>
+            <option value="rawg_rating">Average RAWG rating</option>
+            <option value="metacritic_score">Average Metacritic score</option>
+            <option value="playtime">Average playtime</option>
+            <option value="price">Average Steam price</option>
+            <option value="positive_reviews">Average positive reviews</option>
+            <option value="game_count">Number of games released</option>
+        </select>
+
+        <button id="time-button">Show Graph</button>
+        <p id="time-message"></p>
+
+        <div style="max-width: 800px;">
+            <canvas id="time-chart"></canvas>
+        </div>
+    </section>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
+    <script src="scripts/charts.js" defer></script>
+</body>
+</html>

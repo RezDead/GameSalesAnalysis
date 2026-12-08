@@ -2,7 +2,7 @@ import express from 'express'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import pool, { query } from './public/scripts/db.js'
-import { GET_GAME_INFO, GET_GAMES } from './queries.js'
+import { GET_GAME_INFO, GET_GAMES, TOP_10_QUERIES, TIME_QUERIES } from './queries.js'
 
 const app = express();
 const __filename = fileURLToPath(import.meta.url);
@@ -72,4 +72,36 @@ app.get('/api/games/:id', async (req, res) => {
 
 app.listen(process.env.WEBSITE_PORT, () => {
   console.log(`Server is running on port ${process.env.WEBSITE_PORT}`);
+});
+
+app.get('/api/charts/top10', async (req, res) => {
+  const { esrb, rank } = req.query;
+
+  if (!Object.hasOwn(TOP_10_QUERIES, rank)) {
+    return res.status(400).json({ error: 'Unknown ranking attribute' });
+  }
+
+  try {
+    const result = await query(TOP_10_QUERIES[rank], [esrb]);
+    res.json(result.rows);
+  } catch (err) {
+    console.error('Top 10 query error:', err);
+    res.status(500).json({ error: 'Failed to fetch top 10 games' });
+  }
+});
+
+app.get('/api/charts/attribute-over-time', async (req, res) => {
+ const { attr } = req.query;
+
+  if (!Object.hasOwn(TIME_QUERIES, attr)) {
+    return res.status(400).json({ error: 'Unknown attribute' });
+  }
+
+  try {
+    const result = await query(TIME_QUERIES[attr]);
+    res.json(result.rows);
+  } catch (err) {
+    console.error('Attribute over time query error:', err);
+    res.status(500).json({ error: 'Failed to fetch attribute over time' });
+  }
 });
