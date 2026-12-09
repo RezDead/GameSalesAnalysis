@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Market Visualization</title>
-
+    <script src="scripts/visualization.js" defer></script>
 </head>
 <body>
     <h1>Game Sales Visualization</h1>
@@ -14,20 +14,27 @@
         <label for="categorySelect">Category:</label>
         <select id="categorySelect">
             <option value="">-- Select Category --</option>
+            <option value="">Platform</option>
+            <option value="">Genre</option>
+            <option value="">ESRB Rating</option>
         </select>
         <label for="attributeSelect">Attribute:</label>
         <select id="attributeSelect">
             <option value="">-- Select Attribute --</option>
         </select>
-        <span>Time Range:</span>
+        <span>Release Date Range:</span>
         <label for="timeRangeBegin">Start</label>
         <input type="date" id="timeRangeBegin">
         <label for="timeRangeEnd">End</label>
         <input type="date" id="timeRangeEnd">
     </section>
-
-    <div id="charts-container"></div>
-    <script src="scripts/visualization.js" defer></script>
+    <section>
+        <h2>Result Summary</h2>
+    </section>
+    <section>
+        <h2>Charts</h2>
+        <div id="charts-container"></div>
+    </section>
 
     <p><a href="../index.html">&larr; Back to Home</a></p>
     
