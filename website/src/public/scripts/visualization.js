@@ -27,11 +27,15 @@ function UpdateStatus() {
 }
 
 async function NoFilter() {
-    const begin = timeBeginInput.value
-    const end = timeEndInput.value
+    const begin = timeBeginInput.value;
+    const end = timeEndInput.value;
+
+    const params = new URLSearchParams();
+    if (begin) params.append('begin', begin);
+    if (end) params.append('end', end);
 
     try {
-        const response = await fetch(`/api/charts/query/general?begin=${begin}&end=${end}`);
+        const response = await fetch(`/api/charts/query/general?${params.toString()}`);
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();
         console.log('General data:', data);
@@ -41,16 +45,63 @@ async function NoFilter() {
 }
 
 async function GenreFilter() {
-    
+    const begin = timeBeginInput.value;
+    const end = timeEndInput.value;
+    const attribute = attributeInput.value != "NULL" ? attributeInput.value : null;
 
+    const params = new URLSearchParams();
+    if (begin) params.append('begin', begin);
+    if (end) params.append('end', end);
+    if (attribute) params.append('attribute', attribute);
+
+    try {
+        const response = await fetch(`/api/charts/query/genre?${params.toString()}`);
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        console.log('Genre data:', data);
+    } catch (error) {
+        console.error('Error fetching genre data:', error);
+    }
 }
 
 async function PlatformFilter() {
-    
+    const begin = timeBeginInput.value;
+    const end = timeEndInput.value;
+    const attribute = attributeInput.value != "NULL" ? attributeInput.value : null;
+
+    const params = new URLSearchParams();
+    if (begin) params.append('begin', begin);
+    if (end) params.append('end', end);
+    if (attribute) params.append('attribute', attribute);
+
+    try {
+        const response = await fetch(`/api/charts/query/platform?${params.toString()}`);
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        console.log('Platform data:', data);
+    } catch (error) {
+        console.error('Error fetching platform data:', error);
+    }
 }
 
 async function EsrbFilter() {
+    const begin = timeBeginInput.value;
+    const end = timeEndInput.value;
+    const attribute = attributeInput.value != "NULL" ? attributeInput.value : null;
 
+    const params = new URLSearchParams();
+    if (begin) params.append('begin', begin);
+    if (end) params.append('end', end);
+    if (attribute) params.append('attribute', attribute);
+
+    try {
+        const response = await fetch(`/api/charts/query/esrb?${params.toString()}`);
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        console.log('ESRB data:', data);
+    } catch (error) {
+        console.error('Error fetching ESRB data:', error);
+    }
 }
 
 async function LoadAttributeOptions() {

@@ -6,6 +6,7 @@ export const GET_PLATFORMS = `
 export const GET_ESRB_RATINGS = `
     SELECT DISTINCT esrb_rating AS attribute
     FROM game
+    WHERE esrb_rating IS NOT NULL
 `
 
 export const GET_GENRES = `

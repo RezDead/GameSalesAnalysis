@@ -23,7 +23,7 @@ router.get('/query/genre', async (req, res) => {
   try {
     const Begin = req.query.begin || '1900-01-01';
     const End = req.query.end || '2500-01-01';
-    const Attribute = req.query.attribute || NULL;
+    const Attribute = req.query.attribute || null;
 
     const genreResult = await query(GET_GAMES_OF_GENRE, [Begin, End, Attribute])
     res.json(genreResult.rows);
@@ -37,7 +37,7 @@ router.get('/query/platform', async (req, res) => {
   try {
     const Begin = req.query.begin || '1900-01-01';
     const End = req.query.end || '2500-01-01';
-    const Attribute = req.query.attribute || NULL;
+    const Attribute = req.query.attribute || null;
 
     const platformResult = await query(GET_GAMES_ON_PLATFORM, [Begin, End, Attribute])
     res.json(platformResult.rows);
@@ -51,7 +51,7 @@ router.get('/query/esrb', async (req, res) => {
   try {
     const Begin = req.query.begin || '1900-01-01';
     const End = req.query.end || '2500-01-01';
-    const Attribute = req.query.attribute || NULL;
+    const Attribute = req.query.attribute || null;
 
     const esrbResult = await query(GET_GAMES_OF_ESRB, [Begin, End, Attribute])
     res.json(esrbResult.rows);
