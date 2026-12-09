@@ -64,6 +64,7 @@ async function NoFilter() {
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();
         console.log('General data:', data);
+        VisualizeData(data);
     } catch (error) {
         console.error('Error fetching general data:', error);
     }
@@ -84,6 +85,7 @@ async function GenreFilter() {
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();
         console.log('Genre data:', data);
+        VisualizeData(data);
     } catch (error) {
         console.error('Error fetching genre data:', error);
     }
@@ -104,6 +106,7 @@ async function PlatformFilter() {
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();
         console.log('Platform data:', data);
+        VisualizeData(data);
     } catch (error) {
         console.error('Error fetching platform data:', error);
     }
@@ -124,6 +127,7 @@ async function EsrbFilter() {
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         const data = await response.json();
         console.log('ESRB data:', data);
+        VisualizeData(data);
     } catch (error) {
         console.error('Error fetching ESRB data:', error);
     }
@@ -153,6 +157,16 @@ async function LoadAttributeOptions() {
         attributeInput.innerHTML = `<option value="NULL">-- Select Attribute --</option>
         ${data.map((row) => `<option>${row.attribute}</option>`).join('')}`
     }
+}
+
+function VisualizeData(data){
+    foundGamesText.textContent = data[0].total_count;
+    const ratio = data[0].total_count / totalGames;
+    percentFoundText.textContent = Intl.NumberFormat('en-US', {
+        style: 'percent',
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 2
+    }).format(ratio);
 }
 
 Initialize();
