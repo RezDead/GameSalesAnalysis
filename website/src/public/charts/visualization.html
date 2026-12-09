@@ -9,9 +9,26 @@
 <body>
     <h1>Game Sales Visualization</h1>
     <p>Explore the latest trends and insights in the gaming industry through interactive charts and visualizations.</p>
-    <p><a href="../index.html">&larr; Back to Home</a></p>
+    <section>
+        <h2>Filter Options</h2>
+        <label for="categorySelect">Category:</label>
+        <select id="categorySelect">
+            <option value="">-- Select Category --</option>
+        </select>
+        <label for="attributeSelect">Attribute:</label>
+        <select id="attributeSelect">
+            <option value="">-- Select Attribute --</option>
+        </select>
+        <span>Time Range:</span>
+        <label for="timeRangeBegin">Start</label>
+        <input type="date" id="timeRangeBegin">
+        <label for="timeRangeEnd">End</label>
+        <input type="date" id="timeRangeEnd">
+    </section>
 
     <div id="charts-container"></div>
     <script src="scripts/visualization.js" defer></script>
+
+    <p><a href="../index.html">&larr; Back to Home</a></p>
     
 </html>
