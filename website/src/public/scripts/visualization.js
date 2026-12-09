@@ -159,14 +159,117 @@ async function LoadAttributeOptions() {
     }
 }
 
+const pieChartDefinitions = [
+    {
+        canvasId: 'esrbChart',
+        labels: ['Everyone', 'Everyone 10+', 'Teen', 'Mature', 'Adults Only', 'Rating Pending'],
+        keys: [
+            'esrb_everyone',
+            'esrb_everyone_10_plus',
+            'esrb_teen',
+            'esrb_mature',
+            'esrb_adults_only',
+            'esrb_rating_pending',
+        ]
+    },
+    {
+        canvasId: 'metacriticChart',
+        labels: ['0-49', '50-69', '70-84', '85-100'],
+        keys: ['metacritic_0_49', 'metacritic_50_69', 'metacritic_70_84', 'metacritic_85_100']
+    },
+    {
+        canvasId: 'rawgChart',
+        labels: ['Under 2', '2-3', '3-4', '4+'],
+        keys: ['rawg_under_2', 'rawg_2_to_3', 'rawg_3_to_4', 'rawg_4_plus']
+    },
+    {
+        canvasId: 'playtimeChart',
+        labels: ['1-5 hours', '6-20 hours', '21-50 hours', '50+ hours'],
+        keys: ['playtime_1_5h', 'playtime_6_20h', 'playtime_21_50h', 'playtime_50h_plus']
+    },
+    {
+        canvasId: 'priceChart',
+        labels: ['Free', 'Under $10', '$10-$30', '$30+'],
+        keys: ['price_free', 'price_under_10', 'price_10_to_30', 'price_30_plus']
+    },
+    {
+        canvasId: 'reviewChart',
+        labels: ['1-99', '100-999', '1k-10k', '10k+'],
+        keys: ['reviews_1_99', 'reviews_100_999', 'reviews_1k_10k', 'reviews_10k_plus']
+    }
+];
+
+const pieChartColors = [
+    '#4e79a7',
+    '#f28e2b',
+    '#e15759',
+    '#76b7b2',
+    '#59a14f',
+    '#edc949',
+    '#af7aa1'
+];
+const pieCharts = new Map();
+
 function VisualizeData(data){
-    foundGamesText.textContent = data[0].total_count;
-    const ratio = data[0].total_count / totalGames;
+    if (!Array.isArray(data) || data.length === 0) {
+        console.error('Cannot visualize chart data: expected a non-empty array.');
+        return;
+    }
+
+    const summary = data[0];
+    foundGamesText.textContent = summary.total_count;
+    const ratio = Number(summary.total_count) / totalGames;
     percentFoundText.textContent = Intl.NumberFormat('en-US', {
         style: 'percent',
         minimumFractionDigits: 1,
         maximumFractionDigits: 2
     }).format(ratio);
+
+    pieChartDefinitions.forEach(({ canvasId, labels, keys }) => {
+        const values = keys.map((key) => Number(summary[key]));
+        if (values.some((value) => !Number.isFinite(value) || value < 0)) {
+            console.error(`Cannot render ${canvasId}: expected non-negative numeric counts.`);
+            return;
+        }
+        RenderPieChart(canvasId, labels, values);
+    });
+}
+
+function RenderPieChart(canvasId, labels, values) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) {
+        console.error(`Cannot render pie chart: canvas "${canvasId}" was not found.`);
+        return;
+    }
+
+    const existingChart = pieCharts.get(canvasId);
+    if (existingChart) {
+        existingChart.data.labels = labels;
+        existingChart.data.datasets[0].data = values;
+        existingChart.update();
+        return;
+    }
+
+    const chart = new Chart(canvas, {
+        type: 'pie',
+        data: {
+            labels,
+            datasets: [{
+                data: values,
+                backgroundColor: pieChartColors
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+    pieCharts.set(canvasId, chart);
 }
 
 Initialize();

@@ -4,6 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Market Visualization</title>
+    <style>
+        #charts-container {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .chart-card {
+            min-width: 0;
+        }
+
+        .chart-canvas-container {
+            height: 320px;
+            position: relative;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="../scripts/visualization.js" defer></script>
 </head>
 <body>
@@ -41,7 +58,44 @@
     </section>
     <section>
         <h2>Charts</h2>
-        <div id="charts-container"></div>
+        <div id="charts-container">
+            <article class="chart-card">
+                <h3>ESRB Rating</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="esrbChart" role="img" aria-label="Pie chart of games by ESRB rating"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Metacritic Score</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="metacriticChart" role="img" aria-label="Pie chart of games by Metacritic score"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>RAWG Score</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="rawgChart" role="img" aria-label="Pie chart of games by RAWG score"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Playtime</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="playtimeChart" role="img" aria-label="Pie chart of games by playtime"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Price</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="priceChart" role="img" aria-label="Pie chart of games by price"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Review Count</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="reviewChart" role="img" aria-label="Pie chart of games by review count"></canvas>
+                </div>
+            </article>
+        </div>
     </section>
 
     <p><a href="../index.html">&larr; Back to Home</a></p>
