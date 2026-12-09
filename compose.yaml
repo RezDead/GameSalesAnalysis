@@ -8,6 +8,7 @@ services:
     env_file: .env
     ports:
       - ${WEBSITE_PORT}:${WEBSITE_PORT}
+    command: npm start -- --legacy-watch
     volumes:
       - ./website:/website
       - website-v-node-modules:/website/node_modules

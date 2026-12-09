@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Visualization</title>
+    <style>
+        #charts-container,
+        #sales-charts-container {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .chart-card {
+            min-width: 0;
+        }
+
+        .chart-canvas-container {
+            height: 320px;
+            position: relative;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../scripts/visualization.js" defer></script>
+</head>
+<body>
+    <h1>Game Sales Visualization</h1>
+    <p>Explore the latest trends and insights in the gaming industry through interactive charts and visualizations.</p>
+    <section>
+        <h2>Filter Options</h2>
+        <label for="categorySelect">Category:</label>
+        <select id="categorySelect">
+            <option value=0>-- Select Category --</option>
+            <option value=1>Genre</option>
+            <option value=2>Platform</option>
+            <option value=3>ESRB</option>
+        </select>
+        <label for="attributeSelect">Attribute:</label>
+        <select id="attributeSelect">
+            <option value="NULL">-- Select Attribute --</option>
+        </select>
+        <span>Release Date Range:</span>
+        <label for="timeRangeBegin">Start</label>
+        <input type="date" id="timeRangeBegin">
+        <label for="timeRangeEnd">End</label>
+        <input type="date" id="timeRangeEnd">
+        <button type="button" id="refreshButton">Refresh Visualization</button>
+    </section>
+    <section>
+        <h2>Result Summary</h2>
+        <p>Found Games:
+        <span id="foundGamesText">___</span><br>
+        Total Games:
+        <span id="totalGamesText">___</span><br>
+        Found Percentage:
+        <span id="percentFoundText">___</span>
+        </p>
+    </section>
+    <section>
+        <h2>Charts</h2>
+        <div id="charts-container">
+            <article class="chart-card">
+                <h3>ESRB Rating</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="esrbChart" role="img" aria-label="Pie chart of games by ESRB rating"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Metacritic Score</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="metacriticChart" role="img" aria-label="Pie chart of games by Metacritic score"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>RAWG Score</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="rawgChart" role="img" aria-label="Pie chart of games by RAWG score"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Avg Playtime</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="playtimeChart" role="img" aria-label="Pie chart of games by playtime"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Price</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="priceChart" role="img" aria-label="Pie chart of games by price"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Review Count</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="reviewChart" role="img" aria-label="Pie chart of games by review count"></canvas>
+                </div>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Sales Visualization</h2>
+        <div id="sales-charts-container">
+            <article class="chart-card">
+                <h3>Global Sales</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="globalSalesChart" role="img" aria-label="Pie chart of games by global sales"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>North America Sales</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="naSalesChart" role="img" aria-label="Pie chart of games by North America sales"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Europe Sales</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="euSalesChart" role="img" aria-label="Pie chart of games by Europe sales"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Japan Sales</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="jpSalesChart" role="img" aria-label="Pie chart of games by Japan sales"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Other Sales</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="otherSalesChart" role="img" aria-label="Pie chart of games by other-region sales"></canvas>
+                </div>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Games Released by Year</h2>
+        <div class="chart-canvas-container">
+            <canvas id="yearlyReleasesChart" role="img" aria-label="Bar chart of games released each year"></canvas>
+        </div>
+    </section>
+
+    <p><a href="../index.html">&larr; Back to Home</a></p>
+    
+</html>

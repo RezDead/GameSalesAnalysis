@@ -9,7 +9,23 @@ It was created for CSCI 370: Introduction to Databases as a group project.
 - pgAdmin 4
 - Docker
 
-## How to use
+## How to Use
+
+### Game View
+
+When you connect to the website you will be presented with a list of games. 
+If you would like to view specific information about any of them in particular you can click on it to view the information.
+
+This initial display is not a complete list as the database contains nearly 900,000 games.
+To view more of the complete list change the page using the page controls located directly beneath the list.
+
+### Visualization
+
+Near the top of the home page there is a hyperlink that takes you to a separate visualization page.
+
+On this page there are filters that allow you to view information regarding subsets of our overall dataset. Once you have changed the filters you need to click the refresh visualization button to refresh the displays.
+
+## How to Run
 
 ### For Container:
 
