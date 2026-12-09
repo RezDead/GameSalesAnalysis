@@ -196,6 +196,31 @@ const pieChartDefinitions = [
         canvasId: 'reviewChart',
         labels: ['1-99', '100-999', '1k-10k', '10k+'],
         keys: ['reviews_1_99', 'reviews_100_999', 'reviews_1k_10k', 'reviews_10k_plus']
+    },
+    {
+        canvasId: 'globalSalesChart',
+        labels: ['Under 0.1M', '0.1M-1M', '1M+'],
+        keys: ['global_sales_under_0_1m', 'global_sales_0_1m_to_1m', 'global_sales_1m_plus']
+    },
+    {
+        canvasId: 'naSalesChart',
+        labels: ['Under 0.1M', '0.1M-1M', '1M+'],
+        keys: ['na_sales_under_0_1m', 'na_sales_0_1m_to_1m', 'na_sales_1m_plus']
+    },
+    {
+        canvasId: 'euSalesChart',
+        labels: ['Under 0.1M', '0.1M-1M', '1M+'],
+        keys: ['eu_sales_under_0_1m', 'eu_sales_0_1m_to_1m', 'eu_sales_1m_plus']
+    },
+    {
+        canvasId: 'jpSalesChart',
+        labels: ['Under 0.1M', '0.1M-1M', '1M+'],
+        keys: ['jp_sales_under_0_1m', 'jp_sales_0_1m_to_1m', 'jp_sales_1m_plus']
+    },
+    {
+        canvasId: 'otherSalesChart',
+        labels: ['Under 0.1M', '0.1M-1M', '1M+'],
+        keys: ['other_sales_under_0_1m', 'other_sales_0_1m_to_1m', 'other_sales_1m_plus']
     }
 ];
 

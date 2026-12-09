@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Market Visualization</title>
     <style>
-        #charts-container {
+        #charts-container,
+        #sales-charts-container {
             display: grid;
             gap: 1.5rem;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -78,7 +79,7 @@
                 </div>
             </article>
             <article class="chart-card">
-                <h3>Playtime</h3>
+                <h3>Avg Playtime</h3>
                 <div class="chart-canvas-container">
                     <canvas id="playtimeChart" role="img" aria-label="Pie chart of games by playtime"></canvas>
                 </div>
@@ -93,6 +94,41 @@
                 <h3>Review Count</h3>
                 <div class="chart-canvas-container">
                     <canvas id="reviewChart" role="img" aria-label="Pie chart of games by review count"></canvas>
+                </div>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Sales Visualization</h2>
+        <div id="sales-charts-container">
+            <article class="chart-card">
+                <h3>Global Sales</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="globalSalesChart" role="img" aria-label="Pie chart of games by global sales"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>North America Sales</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="naSalesChart" role="img" aria-label="Pie chart of games by North America sales"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Europe Sales</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="euSalesChart" role="img" aria-label="Pie chart of games by Europe sales"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Japan Sales</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="jpSalesChart" role="img" aria-label="Pie chart of games by Japan sales"></canvas>
+                </div>
+            </article>
+            <article class="chart-card">
+                <h3>Other Sales</h3>
+                <div class="chart-canvas-container">
+                    <canvas id="otherSalesChart" role="img" aria-label="Pie chart of games by other-region sales"></canvas>
                 </div>
             </article>
         </div>
