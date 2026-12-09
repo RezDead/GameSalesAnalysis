@@ -234,6 +234,7 @@ const pieChartColors = [
     '#af7aa1'
 ];
 const pieCharts = new Map();
+let yearlyReleasesChart = null;
 
 function VisualizeData(data){
     if (!Array.isArray(data) || data.length === 0) {
@@ -257,6 +258,83 @@ function VisualizeData(data){
             return;
         }
         RenderPieChart(canvasId, labels, values);
+    });
+
+    const yearlyCounts = ParseYearlyCounts(summary.counts_per_year);
+    if (yearlyCounts) {
+        RenderYearlyReleasesChart(yearlyCounts.labels, yearlyCounts.values);
+    }
+}
+
+function ParseYearlyCounts(countsPerYear) {
+    if (countsPerYear == null || countsPerYear === '') {
+        return { labels: [], values: [] };
+    }
+    if (typeof countsPerYear !== 'string') {
+        console.error('Cannot render yearly releases: expected counts_per_year to be a string.');
+        return null;
+    }
+
+    const labels = [];
+    const values = [];
+    for (const entry of countsPerYear.split(',')) {
+        const match = entry.trim().match(/^(Unknown|\d{4}):\s*(\d+)$/);
+        if (!match) {
+            console.error(`Cannot parse yearly release count: "${entry.trim()}".`);
+            return null;
+        }
+        labels.push(match[1]);
+        values.push(Number(match[2]));
+    }
+    return { labels, values };
+}
+
+function RenderYearlyReleasesChart(labels, values) {
+    const canvas = document.getElementById('yearlyReleasesChart');
+    if (!canvas) {
+        console.error('Cannot render yearly releases: chart canvas was not found.');
+        return;
+    }
+
+    if (yearlyReleasesChart) {
+        yearlyReleasesChart.data.labels = labels;
+        yearlyReleasesChart.data.datasets[0].data = values;
+        yearlyReleasesChart.update();
+        return;
+    }
+
+    yearlyReleasesChart = new Chart(canvas, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [{
+                label: 'Games released',
+                data: values,
+                backgroundColor: '#4e79a7'
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Year'
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    },
+                    title: {
+                        display: true,
+                        text: 'Number of Games'
+                    }
+                }
+            }
+        }
     });
 }
 
