@@ -1,17 +1,20 @@
 export const GET_PLATFORMS = `
     SELECT DISTINCT platform_name AS attribute
     FROM platform
+    ORDER BY platform_name ASC
 `
 
 export const GET_ESRB_RATINGS = `
     SELECT DISTINCT esrb_rating AS attribute
     FROM game
     WHERE esrb_rating IS NOT NULL
+    ORDER BY esrb_rating ASC
 `
 
 export const GET_GENRES = `
     SELECT DISTINCT genre_name AS attribute
     FROM genre
+    ORDER BY genre_name ASC
 `
 
 export const GET_GAMES = `
