@@ -3,6 +3,9 @@ const attributeInput = document.getElementById("attributeSelect")
 const timeBeginInput = document.getElementById("timeRangeBegin")
 const timeEndInput = document.getElementById("timeRangeEnd")
 const refreshButton = document.getElementById("refreshButton")
+const foundGamesText = document.getElementById("foundGamesText")
+const totalGamesText = document.getElementById("totalGamesText")
+const percentFoundText = document.getElementById("percentFoundText")
 
 const filters = Object.freeze({
     general: 0,
@@ -11,7 +14,9 @@ const filters = Object.freeze({
     esrb: 3
 })
 
-currCategory = filters.general;
+let currCategory = filters.general;
+let initialized = false;
+let totalGames = 0;
 
 refreshButton.addEventListener('click', () => {UpdateStatus()});
 categoryInput.addEventListener('change', () => {
@@ -19,7 +24,27 @@ categoryInput.addEventListener('change', () => {
     LoadAttributeOptions();
 });
 
+async function Initialize(){
+    await UpdateTotalGames();
+    initialized = true;
+    UpdateStatus();
+}
+
+async function UpdateTotalGames(){
+    try {
+        const response = await fetch(`/api/charts/query/total`);
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        totalGames = Number(data[0].count);
+        totalGamesText.textContent = totalGames;
+    } catch (error) {
+        console.error('Error fetching total games:', error);
+    }
+}
+
 function UpdateStatus() {
+    if (!initialized) return;
+
     if (currCategory === filters.genre){ GenreFilter() }
     else if (currCategory === filters.platform){ PlatformFilter() }
     else if (currCategory === filters.esrb){ EsrbFilter() }
@@ -130,4 +155,4 @@ async function LoadAttributeOptions() {
     }
 }
 
-UpdateStatus();
+Initialize();
